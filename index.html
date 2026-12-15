@@ -9,51 +9,55 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Playfair+Display:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f5f1e9;--ink:#344238;--soft:#657264;--body:#72796e;--mute:#7f8774;--rose:#a66f70;--btn:#465748;--btnh:#354638;--btnt:#fffdf7;--glass:rgba(250,248,242,.82);--line:#a5a995;--b1:rgba(216,200,181,.6);--b2:rgba(217,217,199,.65);
+:root{--bg:#fff8f4;--ink:#49343b;--soft:#86616b;--body:#806d70;--mute:#a08083;--rose:#c66d82;--btn:#a94f68;--btnh:#913d57;--btnt:#fffaf7;--glass:rgba(255,250,247,.86);--line:#d9aab1;--b1:rgba(242,190,190,.55);--b2:rgba(237,205,174,.48);
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c231e;--ink:#f0e9dc;--soft:#c5cdbd;--body:#aeb6a6;--mute:#929c86;--rose:#e6a0a6;--btn:#d9b3a8;--btnh:#e8c8be;--btnt:#2a2a26;--glass:rgba(40,48,42,.82);--line:#6b7562;--b1:rgba(130,92,84,.3);--b2:rgba(70,100,78,.35)}}
-:root[data-theme="dark"]{--bg:#1c231e;--ink:#f0e9dc;--soft:#c5cdbd;--body:#aeb6a6;--mute:#929c86;--rose:#e6a0a6;--btn:#d9b3a8;--btnh:#e8c8be;--btnt:#2a2a26;--glass:rgba(40,48,42,.82);--line:#6b7562;--b1:rgba(130,92,84,.3);--b2:rgba(70,100,78,.35)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#211b20;--ink:#fff0eb;--soft:#e3bdc4;--body:#d0b8bb;--mute:#b99aa1;--rose:#f0a0b2;--btn:#d78398;--btnh:#e49bad;--btnt:#2b2025;--glass:rgba(48,35,42,.88);--line:#9c6878;--b1:rgba(163,91,112,.28);--b2:rgba(191,139,103,.2)}}
+:root[data-theme="dark"]{--bg:#211b20;--ink:#fff0eb;--soft:#e3bdc4;--body:#d0b8bb;--mute:#b99aa1;--rose:#f0a0b2;--btn:#d78398;--btnh:#e49bad;--btnt:#2b2025;--glass:rgba(48,35,42,.88);--line:#9c6878;--b1:rgba(163,91,112,.28);--b2:rgba(191,139,103,.2)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',system-ui,sans-serif;overflow-x:hidden}
+body{margin:0;background:radial-gradient(ellipse at 50% 0%,#fff0eb 0%,var(--bg) 58%);color:var(--ink);font-family:'DM Sans',system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 main{position:relative;min-height:100vh;overflow:hidden}
 .blob{position:absolute;border-radius:50%;pointer-events:none}
-.b1{top:-10rem;left:-9rem;width:28rem;height:28rem;background:radial-gradient(closest-side,var(--b1),transparent)}
-.b2{top:30%;right:-11rem;width:32rem;height:32rem;background:radial-gradient(closest-side,var(--b2),transparent)}
+.b1{top:-10rem;left:-9rem;width:28rem;height:28rem;background:radial-gradient(closest-side,var(--b1),transparent);filter:blur(8px)}
+.b2{top:30%;right:-11rem;width:32rem;height:32rem;background:radial-gradient(closest-side,var(--b2),transparent);filter:blur(10px)}
 header,.hero,.quote{position:relative;z-index:1;max-width:80rem;margin:0 auto}
 header{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.5rem 1.5rem 0}
 .eyebrow{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
 .sig,.serif{font-family:'Playfair Display',Georgia,serif}
 .sig{font-style:italic;font-size:1.1rem;color:var(--soft)}
-.hero{display:grid;gap:1rem;align-items:center;padding:1.5rem 1.25rem 2.5rem}
-.scene{position:relative;order:-1;height:clamp(350px,56vh,480px)}
-canvas{width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
+.hero{display:grid;gap:.35rem;align-items:center;padding:1rem 1.1rem 2rem}
+.scene{position:relative;order:-1;height:clamp(310px,48svh,440px);min-height:300px;isolation:isolate}
+canvas{width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab;outline:none}
 canvas:active{cursor:grabbing}
 .fallback{display:grid;place-items:center;height:100%;font-size:4rem}
-.cap{position:absolute;bottom:.4rem;left:50%;transform:translateX(-50%);background:var(--glass);border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:.45rem 1rem;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);white-space:nowrap;pointer-events:none}
+.cap{position:absolute;bottom:.45rem;left:50%;transform:translateX(-50%);background:var(--glass);border:1px solid rgba(255,255,255,.72);box-shadow:0 8px 24px rgba(129,76,87,.08);backdrop-filter:blur(12px);border-radius:999px;padding:.5rem 1rem;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);white-space:nowrap;pointer-events:none}
 .copy{text-align:center;max-width:36rem;margin:0 auto}
-h1{font-family:'Playfair Display',Georgia,serif;font-weight:500;font-size:clamp(2.7rem,11vw,4.6rem);line-height:1.06;letter-spacing:-.03em;margin:0;color:var(--ink)}
+h1{font-family:'Playfair Display',Georgia,serif;font-weight:500;font-size:clamp(2.55rem,10.5vw,4.6rem);line-height:1.04;letter-spacing:-.035em;margin:0;color:var(--ink);text-wrap:balance}
 h1 em{color:var(--rose)}
 .orn{display:flex;align-items:center;justify-content:center;gap:.75rem;margin:1.5rem 0;color:var(--rose)}
 .orn i{display:block;width:3rem;height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent)}
-.lead{font-size:1.3rem;line-height:1.6;color:var(--soft);margin:0}
-.txt{font-size:.97rem;line-height:1.9;color:var(--body);margin:1.25rem auto 0;max-width:32rem}
+.lead{font-size:clamp(1.12rem,4.5vw,1.3rem);line-height:1.55;color:var(--soft);margin:0}
+.txt{font-size:.96rem;line-height:1.8;color:var(--body);margin:1.05rem auto 0;max-width:32rem}
 .end{font-style:italic;font-size:1.25rem;color:var(--rose);margin:1.5rem 0 0}
 .act{display:flex;flex-direction:column;align-items:center;gap:.8rem;margin-top:2rem}
 .act span{font-size:11px;letter-spacing:.1em;color:var(--mute)}
-button{font:inherit;font-size:.9rem;letter-spacing:.03em;border:0;border-radius:999px;background:var(--btn);color:var(--btnt);padding:.95rem 1.8rem;cursor:pointer;box-shadow:0 10px 24px rgba(70,87,72,.18);transition:transform .2s,background .2s}
-button:hover{background:var(--btnh);transform:translateY(-2px)}
+button{font:inherit;font-size:.9rem;font-weight:500;letter-spacing:.02em;border:0;border-radius:999px;background:linear-gradient(135deg,#bd667e,#a94f68);color:var(--btnt);padding:1rem 1.75rem;cursor:pointer;box-shadow:0 12px 28px rgba(169,79,104,.22),inset 0 1px 0 rgba(255,255,255,.22);transition:transform .22s ease,box-shadow .22s ease,filter .22s ease;min-height:48px}
+button:hover{background:linear-gradient(135deg,#c8758a,#913d57);transform:translateY(-2px);box-shadow:0 15px 32px rgba(169,79,104,.27)}
 button:active{transform:scale(.97)}
 button:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
-.quote{max-width:48rem;padding:0 1.5rem 3rem;text-align:center}
+.quote{max-width:48rem;padding:0 1.5rem max(2.5rem,env(safe-area-inset-bottom));text-align:center}
 .quote p:first-of-type{font-style:italic;font-size:1.15rem;line-height:1.6;color:var(--soft);margin:1.5rem 0 0}
 .quote small{display:block;margin-top:1rem;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
 .fu{opacity:0;transform:translateY(14px);animation:up .9s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*.1s + .15s)}
 @keyframes up{to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.fu{animation:none;opacity:1;transform:none}button{transition:none}}
-@media(max-width:480px){.cap{font-size:9px;letter-spacing:.12em;padding:.4rem .8rem}}
+@media(max-width:480px){header{padding:1.1rem 1.15rem 0}.eyebrow{font-size:.6rem;letter-spacing:.15em}.sig{font-size:1rem}.hero{padding:.45rem .9rem 1.65rem;gap:0}.scene{height:clamp(295px,43svh,370px);min-height:285px;margin:0 - .25rem}.copy{padding:0 .35rem}.copy>.eyebrow{margin-bottom:.8rem!important}.orn{margin:1.05rem 0;gap:.55rem}.orn i{width:2.2rem}.lead{max-width:25rem}.txt{font-size:.92rem;line-height:1.75;margin-top:.9rem;max-width:29rem}.end{font-size:1.12rem;margin-top:1.1rem}.act{margin-top:1.35rem;gap:.65rem}.cap{font-size:8px;letter-spacing:.1em;padding:.42rem .75rem}.quote p:first-of-type{font-size:1.02rem;margin-top:.5rem}.quote{padding-bottom:max(2rem,env(safe-area-inset-bottom))}}
 @media(min-width:640px){.act{flex-direction:row}}
-@media(min-width:1024px){.hero{grid-template-columns:.9fr 1.1fr;gap:.5rem;padding:2.5rem 2.5rem 3rem}header{padding:1.75rem 2.5rem 0}.scene{order:0;height:660px}.copy{text-align:left;margin:0}.orn,.act{justify-content:flex-start}.txt{margin-left:0}}
+@media(min-width:1024px){.hero{grid-template-columns:.9fr 1.1fr;gap:.5rem;padding:2.5rem 2.5rem 3rem}header{padding:1.75rem 2.5rem 0}.scene{order:0;height:min(660px,76vh)}.copy{text-align:left;margin:0}.orn,.act{justify-content:flex-start}.txt{margin-left:0}}
+
+.scene:before{content:"";position:absolute;inset:7% 8% 9%;z-index:-1;border-radius:50%;background:radial-gradient(ellipse,rgba(239,184,188,.2),rgba(255,239,230,0) 68%);pointer-events:none}
+::selection{background:#f1c5ce;color:#56333e}
+@media(hover:none){button:hover{transform:none;box-shadow:0 12px 28px rgba(169,79,104,.22)}}
 </style>
 </head>
 <body>
@@ -69,10 +73,7 @@ button:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
       <h1 class="fu" style="--i:1">For a soul<br><em>That is pretty.</em></h1>
       <div class="orn fu" style="--i:2"><i></i><span>✿</span><i></i></div>
       <p class="lead serif fu" style="--i:3">Hayem, a little bouquet for someone truly one of a kind.</p>
-      <p class="txt fu" style="--i:4">Thank you for accepting my friendship and for trusting my good intentions lik
-           appreciat the kindnes behind that and I hope this friendship
-          brings us many good moments,  laughter and beautiful memories 
-</p>
+      <p class="txt fu" style="--i:4">Thank you for welcoming my friendship and trusting my good intentions. I truly appreciate your kindness, and I hope this friendship brings us many lovely moments, plenty of laughter, and beautiful memories.</p>
       <p class="end serif fu" style="--i:5">With respect and a grateful heart.</p>
       <div class="act fu" style="--i:6">
         <button id="bloomBtn" type="button">Let the flowers bloom ✿</button>
@@ -98,15 +99,15 @@ const canvas=document.getElementById('bouquet'),wrap=document.getElementById('sc
 const mobile=matchMedia('(max-width:768px)').matches||matchMedia('(pointer:coarse)').matches;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let renderer;
-try{renderer=new THREE.WebGLRenderer({canvas,antialias:devicePixelRatio<2,alpha:true,powerPreference:'high-performance'})}
+try{renderer=new THREE.WebGLRenderer({canvas,antialias:!mobile&&devicePixelRatio<2,alpha:true,powerPreference:mobile?'low-power':'high-performance',stencil:false,depth:true})}
 catch(e){canvas.remove();wrap.insertAdjacentHTML('afterbegin','<div class="fallback">🌷🌹🌼</div>');return}
-renderer.setPixelRatio(Math.min(devicePixelRatio,mobile?1.5:2));
-renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;
+renderer.setPixelRatio(Math.min(devicePixelRatio,mobile?1.25:1.8));
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.2;
 
 const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(34,1,.1,60);
-scene.add(new THREE.HemisphereLight(0xfff6ea,0x8a7f70,2.1));
-const key=new THREE.DirectionalLight(0xffefd9,2.6);key.position.set(-4,8,7);scene.add(key);
-const fillL=new THREE.DirectionalLight(0xe8c6bd,1);fillL.position.set(6,3,5);scene.add(fillL);
+scene.add(new THREE.HemisphereLight(0xfff4ed,0x92747a,2.25));
+const key=new THREE.DirectionalLight(0xffe9df,2.8);key.position.set(-4,8,7);scene.add(key);
+const fillL=new THREE.DirectionalLight(0xf2c4cf,1.15);fillL.position.set(6,3,5);scene.add(fillL);
 const bouquet=new THREE.Group();scene.add(bouquet);
 
 // ---------- helpers ----------
@@ -257,13 +258,13 @@ document.getElementById('bloomBtn').addEventListener('click',()=>{bloom=1});
 // ---------- render loop (pauses off-screen / hidden tab, 45fps cap on phones) ----------
 function frame(now){
   raf=requestAnimationFrame(frame);
-  if(mobile&&now-last<22)return;
+  if(mobile&&now-last<28)return;
   const dt=Math.min((now-last)/1000,.1);last=now;time+=dt;
   intro=Math.min(1,intro+dt/1.4);const e=1-Math.pow(1-intro,3);
   bloom*=Math.pow(.03,dt);if(bloom<.002)bloom=0;
   if(!drag){rotUser+=vel;vel*=Math.pow(.04,dt)}
   const amp=reduce?0:1,pulse=Math.sin(bloom*Math.PI);
-  const target=rotUser+Math.sin(time*.4)*.32*amp+hx*.25;
+  const target=rotUser+Math.sin(time*.4)*.24*amp+hx*.2;
   bouquet.rotation.y+=(target-bouquet.rotation.y)*Math.min(1,dt*6);
   bouquet.rotation.x=Math.sin(time*.3)*.03*amp;
   bouquet.position.y=Math.sin(time*.9)*.04*amp;
